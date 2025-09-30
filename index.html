@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Từ điển mini</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: "Comic Sans MS", Arial, sans-serif;
+      background: #fefaf6;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+    h1 {
+      color: #ff6f61;
+      margin-bottom: 20px;
+      font-size: 28px;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 15px;
+    }
+    .word-card {
+      background: #fff8dc;
+      border: 3px solid #ffd966;
+      border-radius: 16px;
+      padding: 15px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #2a6bb7;
+      cursor: pointer;
+      transition: background 0.2s;
+      position: relative;
+    }
+    .word-card:hover {
+      background: #fff3b0;
+    }
+    .definition {
+      display: none;
+      margin-top: 10px;
+      background: #ffffff;
+      border: 2px solid #ffd966;
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 16px;
+      color: #333;
+      line-height: 1.4;
+      text-align: left;
+    }
+    .word-card.active .definition {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(-5px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+  <h1>Từ điển mini</h1>
+  <div class="container">
+    <div class="word-card">nô đùa
+      <div class="definition">(động từ): Vui chơi một cách hồn nhiên, vô tư, thường là của trẻ em.</div>
+    </div>
+    <div class="word-card">thơ ngây
+      <div class="definition">(tính từ): Trong trắng, chưa từng trải, hồn nhiên và ngây thơ.</div>
+    </div>
+    <div class="word-card">quan sát
+      <div class="definition">(động từ): Theo dõi, xem xét sự vật, hiện tượng bằng mắt (hoặc giác quan) để nhận biết.</div>
+    </div>
+    <div class="word-card">hồn nhiên
+      <div class="definition">(tính từ): Tự nhiên, vô tư, không gượng ép, không giả tạo.</div>
+    </div>
+    <div class="word-card">tinh nghịch
+      <div class="definition">(tính từ): Hay đùa vui, trêu chọc một cách láu lỉnh, đáng yêu.</div>
+    </div>
+    <div class="word-card">trong sáng
+      <div class="definition">(tính từ): (nghĩa bóng) Ngay thẳng, không xấu xa; (nghĩa đen) Rõ ràng, sáng sủa, thuần khiết.</div>
+    </div>
+    <div class="word-card">ngoan ngoãn
+      <div class="definition">(tính từ): Dễ bảo, biết nghe lời, lễ phép.</div>
+    </div>
+    <div class="word-card">khám phá
+      <div class="definition">(động từ): Tìm ra cái mới, cái chưa biết.</div>
+    </div>
+    <div class="word-card">tìm tòi
+      <div class="definition">(động từ): Chăm chú, chủ động suy nghĩ hoặc hành động để phát hiện điều mới.</div>
+    </div>
+    <div class="word-card">sáng tạo
+      <div class="definition">(động từ): Làm ra cái mới, có giá trị.<br>(tính từ): Có khả năng nghĩ ra cách làm mới, độc đáo; thường chỉ tính nết, năng lực đặc biệt của trẻ em.</div>
+    </div>
+  </div>
+
+  <script>
+    // Chỉ cho phép mở một từ tại một thời điểm
+    document.querySelectorAll('.word-card').forEach(card => {
+      card.addEventListener('click', () => {
+        // Đóng tất cả thẻ khác
+        document.querySelectorAll('.word-card').forEach(c => {
+          if (c !== card) {
+            c.classList.remove('active');
+          }
+        });
+        // Bật/tắt thẻ hiện tại
+        card.classList.toggle('active');
+      });
+    });
+  </script>
+</body>
+</html>
